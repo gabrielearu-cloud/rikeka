@@ -742,7 +742,7 @@ window.revokeAdmin = async function (uid, nome) {
 
 // ---------- Verifica notifiche ----------
 window.testPush = async function () {
-  const btn = $('push-test-btn'), box = $('push-test-result');
+  const btn = $('push-test-admin-btn'), box = $('push-test-result');
   btn.disabled = true; box.innerHTML = '<p class="text-gray-500">Verifica in corso...</p>';
   try {
     const righe = await testPushDiagnostics();

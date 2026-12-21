@@ -66,12 +66,32 @@ const STATUS_LABEL = {
 };
 
 // ---------- 3. NAVIGAZIONE ----------
+// Quando la landing/login è aperta, l'app dietro non deve essere raggiungibile
+// da tastiera o screen reader. La landing resta libera: login e link legali
+// devono sempre funzionare. Dopo l'accesso l'app torna completamente attiva.
+function impostaLandingVisibile(mostra) {
+  if (mostra && document.activeElement?.closest?.('#app-header, #app-main, #chat-screen, #tab-bar')) {
+    document.activeElement.blur();
+  }
+  $('login-screen').style.display = mostra ? 'flex' : 'none';
+  if (mostra && location.hash === '#come-funziona') {
+    requestAnimationFrame(() => $('come-funziona')?.scrollIntoView());
+  }
+  ['app-header', 'app-main', 'chat-screen', 'tab-bar'].forEach((id) => {
+    const el = $(id);
+    if (!el) return;
+    if ('inert' in el) el.inert = mostra;
+    if (mostra) el.setAttribute('aria-hidden', 'true');
+    else el.removeAttribute('aria-hidden');
+  });
+}
+
 export function switchScreen(screenId) {
   document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
   const el = $(screenId);
   if (el) {
     el.classList.add('active');
-    $('login-screen').style.display = 'none';
+    impostaLandingVisibile(false);
   }
 }
 
@@ -540,7 +560,7 @@ onAuthStateChanged(auth, (user) => {
     consentMode = null;
     deletingAccount = false;
     try { sessionStorage.removeItem('ec_login_logged'); } catch (_) {}
-    $('login-screen').style.display = 'flex';
+    impostaLandingVisibile(true);
     $('app-header').style.display = 'none';
     $('tab-bar').style.display = 'none';
     $('chat-screen').style.display = 'none';
