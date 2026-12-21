@@ -602,7 +602,11 @@
             <li>Niente baratto diretto</li>
           </ul>
           <div class="landing-cta-box">
-            <button type="button" id="login-btn" onclick="handleAuth()" class="landing-cta">Accedi con Google</button>
+            <button type="button" id="login-btn" onclick="handleAuth()" class="landing-cta js-login-btn">Accedi con Google</button>
+            <div id="login-error" class="landing-login-error hidden" role="alert" aria-live="assertive">
+              <p id="login-error-text"></p>
+              <button type="button" id="login-redirect-btn" onclick="handleAuthRedirect()" class="landing-login-retry hidden">Prova l’accesso senza finestra</button>
+            </div>
             <p class="landing-google-note">Google serve solo a riconoscerti e a proteggere annunci, chat e scambi: non pubblichiamo nulla a tuo nome.</p>
             <p class="landing-bonus">🎁 Chi si iscrive riceve <strong>50 KP subito</strong> e altri <strong>50 KP al primo scambio concluso</strong>.</p>
           </div>
@@ -659,7 +663,7 @@
           <h2 id="landing-trust-title">Pensata per non sprecare, e per fidarsi</h2>
           <p>Niente compravendita e niente scambi fuori piattaforma: annunci, chat, conferme e giudizi restano dentro Rikeka. La zona mostrata è approssimativa e non viene mostrata la posizione esatta.</p>
         </div>
-        <button type="button" onclick="handleAuth()" class="landing-cta landing-cta-secondary">Inizia con Google</button>
+        <button type="button" onclick="handleAuth()" class="landing-cta landing-cta-secondary js-login-btn">Inizia con Google</button>
       </section>
 
       <footer class="landing-footer">
