@@ -5,7 +5,13 @@ export const APP_VERSION = '3.0.0';
 
 export const firebaseConfig = {
   apiKey: "AIzaSyCTwU75eJLGpuz5jw_gkhHdgYrHUkN__AY",
-  authDomain: "rikeka.it",
+  // In produzione l'auth handler sta su rikeka.it (stesso dominio, riscrittura in vercel.json).
+  // Nelle anteprime Vercel rikeka.it non può essere incorporato in un iframe da un altro
+  // dominio (frame-ancestors 'self'), quindi si usa il dominio Firebase predefinito:
+  // il dominio dell'anteprima va comunque aggiunto ai Domini autorizzati in Firebase Auth.
+  authDomain: ["rikeka.it", "www.rikeka.it"].includes(location.hostname)
+    ? "rikeka.it"
+    : "ecomunity-app.firebaseapp.com",
   projectId: "ecomunity-app",
   storageBucket: "ecomunity-app.firebasestorage.app",
   messagingSenderId: "788175207861",
@@ -28,7 +34,7 @@ export const LEGAL = {
   titolare: 'rikeka',
   email: 'rikekainfo@gmail.com',
   comune: 'italy',
-  luogoDati: "[località del database: Firebase → Impostazioni progetto → Località risorse, es. \"eur3 (Europa)\"]",
+  luogoDati: 'nam5 (Stati Uniti)',
   versioneTermini: '2026-11-01-contestazioni',
   etaMinima: 18
 };

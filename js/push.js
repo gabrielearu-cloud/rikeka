@@ -32,7 +32,7 @@ function paint(stato, testo, mostraPulsante) {
     profilo.classList.toggle('hidden', stato === 'off');
     $('push-info').textContent = testo;
     $('push-btn').classList.toggle('hidden', !mostraPulsante);
-    $('push-test-btn')?.classList.toggle('hidden', stato !== 'attive');
+    $('push-test-profile-btn')?.classList.toggle('hidden', stato !== 'attive');
   }
   if (chat) {
     // in Chat non disturbiamo se sono gia' attive o se il dispositivo non le supporta
@@ -141,7 +141,7 @@ window.enablePush = async function () {
 
 // Prova dal Profilo: registra di nuovo questo dispositivo e si manda una notifica
 window.testPushProfilo = async function () {
-  const btn = $('push-test-btn'), out = $('push-test-out');
+  const btn = $('push-test-profile-btn'), out = $('push-test-out');
   btn.disabled = true; btn.textContent = 'Verifica in corso…';
   out.classList.remove('hidden'); out.replaceChildren();
   try {

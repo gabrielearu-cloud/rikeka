@@ -7,7 +7,7 @@
 // =====================================================================
 
 // ---------- 1. IMPORT ----------
-import { signInWithPopup, onAuthStateChanged, signOut, reauthenticateWithPopup, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, reauthenticateWithPopup, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   collection, addDoc, query, where, onSnapshot, doc, updateDoc, getDoc, setDoc, orderBy,
   getDocs, limit, runTransaction, serverTimestamp, writeBatch, increment, deleteField, deleteDoc,
@@ -66,12 +66,32 @@ const STATUS_LABEL = {
 };
 
 // ---------- 3. NAVIGAZIONE ----------
+// Quando la landing/login è aperta, l'app dietro non deve essere raggiungibile
+// da tastiera o screen reader. La landing resta libera: login e link legali
+// devono sempre funzionare. Dopo l'accesso l'app torna completamente attiva.
+function impostaLandingVisibile(mostra) {
+  if (mostra && document.activeElement?.closest?.('#app-header, #app-main, #chat-screen, #tab-bar')) {
+    document.activeElement.blur();
+  }
+  $('login-screen').style.display = mostra ? 'flex' : 'none';
+  if (mostra && location.hash === '#come-funziona') {
+    requestAnimationFrame(() => $('come-funziona')?.scrollIntoView());
+  }
+  ['app-header', 'app-main', 'chat-screen', 'tab-bar'].forEach((id) => {
+    const el = $(id);
+    if (!el) return;
+    if ('inert' in el) el.inert = mostra;
+    if (mostra) el.setAttribute('aria-hidden', 'true');
+    else el.removeAttribute('aria-hidden');
+  });
+}
+
 export function switchScreen(screenId) {
   document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
   const el = $(screenId);
   if (el) {
     el.classList.add('active');
-    $('login-screen').style.display = 'none';
+    impostaLandingVisibile(false);
   }
 }
 
@@ -445,15 +465,88 @@ function resetPublishForm() {
 }
 
 // ---------- 6. AUTENTICAZIONE ----------
+let loginInCorso = false;
+
+function impostaLoginInCorso(attivo) {
+  loginInCorso = attivo;
+  document.querySelectorAll('.js-login-btn').forEach((btn) => {
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    btn.disabled = attivo;
+    btn.textContent = attivo ? 'Apertura di Google…' : btn.dataset.label;
+  });
+}
+
+function mostraErroreLogin(error) {
+  const box = $('login-error');
+  const testo = $('login-error-text');
+  const riprova = $('login-redirect-btn');
+  if (!box || !testo || !riprova) {
+    alert('Errore di accesso: ' + friendlyError(error));
+    return;
+  }
+
+  const codice = error?.code || '';
+  let messaggio;
+  let mostraAlternativa = false;
+  if (codice === 'auth/unauthorized-domain') {
+    messaggio = `Questo indirizzo (${location.hostname}) non è ancora autorizzato per l’accesso Google. ` +
+      'Il gestore deve aggiungerlo in Firebase Authentication → Impostazioni → Domini autorizzati.';
+  } else if (['auth/popup-blocked', 'auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(codice)) {
+    messaggio = 'La finestra di Google non si è aperta o è stata chiusa subito. ' +
+      'Puoi riprovare con l’accesso senza finestra: Google si aprirà in questa stessa scheda.';
+    mostraAlternativa = true;
+  } else if (codice === 'auth/network-request-failed') {
+    messaggio = 'Accesso non riuscito per un problema di connessione. Controlla la rete e riprova.';
+  } else if (codice === 'auth/operation-not-allowed') {
+    messaggio = 'L’accesso con Google non risulta attivo per Rikeka. Scrivi a rikekainfo@gmail.com.';
+  } else {
+    messaggio = 'Accesso non riuscito: ' + friendlyError(error);
+  }
+
+  testo.textContent = messaggio;
+  riprova.classList.toggle('hidden', !mostraAlternativa);
+  box.classList.remove('hidden');
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function nascondiErroreLogin() {
+  $('login-error')?.classList.add('hidden');
+  $('login-redirect-btn')?.classList.add('hidden');
+}
+
 window.handleAuth = async function () {
+  if (loginInCorso) return;
+  nascondiErroreLogin();
+  impostaLoginInCorso(true);
   try {
     await signInWithPopup(auth, googleProvider);
   } catch (error) {
-    if (error.code !== 'auth/popup-closed-by-user' && error.code !== 'auth/cancelled-popup-request') {
-      alert('Errore di accesso: ' + error.message);
-    }
+    reportError('handleAuth', error, { hostname: location.hostname });
+    mostraErroreLogin(error);
+  } finally {
+    impostaLoginInCorso(false);
   }
 };
+
+// Alternativa per browser/app che bloccano o chiudono subito la finestra Google.
+window.handleAuthRedirect = async function () {
+  if (loginInCorso) return;
+  nascondiErroreLogin();
+  impostaLoginInCorso(true);
+  try {
+    await signInWithRedirect(auth, googleProvider);
+  } catch (error) {
+    reportError('handleAuthRedirect', error, { hostname: location.hostname });
+    mostraErroreLogin(error);
+    impostaLoginInCorso(false);
+  }
+};
+
+// Se l'accesso senza finestra torna con un errore, mostralo invece di restare in silenzio.
+getRedirectResult(auth).catch((error) => {
+  reportError('getRedirectResult', error, { hostname: location.hostname });
+  mostraErroreLogin(error);
+});
 
 // All'uscita si svuota la memoria locale: chi usa lo stesso telefono dopo non vede dati altrui
 async function svuotaMemoriaLocale() {
@@ -540,7 +633,7 @@ onAuthStateChanged(auth, (user) => {
     consentMode = null;
     deletingAccount = false;
     try { sessionStorage.removeItem('ec_login_logged'); } catch (_) {}
-    $('login-screen').style.display = 'flex';
+    impostaLandingVisibile(true);
     $('app-header').style.display = 'none';
     $('tab-bar').style.display = 'none';
     $('chat-screen').style.display = 'none';

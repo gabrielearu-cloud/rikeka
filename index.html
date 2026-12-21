@@ -2,8 +2,22 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Rikeka - Scambio Etico e Comunitario</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Rikeka — Dai ciò che non usi, ricevi ciò che ti serve</title>
+<meta name="description" content="Rikeka è la comunità gratuita per maggiorenni in cui regali beni e aiuto, guadagni Karma Points e li usi per ricevere da altre persone. Senza denaro e senza baratto diretto.">
+<link rel="canonical" href="https://rikeka.it/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Rikeka">
+<meta property="og:title" content="Rikeka — Dai ciò che non usi, ricevi ciò che ti serve">
+<meta property="og:description" content="Regala beni e aiuto, guadagna Karma Points e usali per ricevere da altre persone. Gratuito, solo per maggiorenni, senza denaro.">
+<meta property="og:url" content="https://rikeka.it/">
+<meta property="og:image" content="https://rikeka.it/icons/icon-512.png">
+<meta property="og:image:alt" content="Logo di Rikeka">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rikeka — Dai ciò che non usi, ricevi ciò che ti serve">
+<meta name="twitter:description" content="Regala beni e aiuto, guadagna Karma Points e usali per ricevere da altre persone. Gratuito, solo per maggiorenni, senza denaro.">
+<meta name="twitter:image" content="https://rikeka.it/icons/icon-512.png">
 <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 <link href="css/style.css" rel="stylesheet">
 <!-- App installabile (PWA) e icone -->
@@ -73,9 +87,9 @@
 
 <div id="app-container" class="hidden max-w-md mx-auto bg-white min-h-screen shadow-lg">
 
-  <header id="app-header" class="bg-white p-4 border-b border-gray-200 flex justify-between items-center relative">
+  <header id="app-header" inert aria-hidden="true" class="bg-white p-4 border-b border-gray-200 flex justify-between items-center relative">
     <div class="flex items-center gap-2">
-      <h1 class="text-xl font-bold text-green-600 flex items-center"><img src="favicon.svg" alt="" width="28" height="28" class="mr-2">Rikeka</h1>
+      <p class="text-xl font-bold text-green-600 flex items-center"><img src="favicon.svg" alt="" width="28" height="28" class="mr-2">Rikeka</p>
       <button type="button" id="info-btn" class="info-btn" onclick="toggleInfo(event)" aria-label="Come funziona Rikeka" aria-expanded="false">?</button>
     </div>
     <div id="info-pop" class="info-pop hidden" role="dialog" aria-label="Come funziona" onclick="event.stopPropagation()">
@@ -96,7 +110,7 @@
     <button onclick="handleLogout()" class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-3 py-1 rounded-full shadow-md">Logout</button>
   </header>
 
-  <main class="h-full overflow-y-auto pb-16">
+  <main id="app-main" inert aria-hidden="true" class="h-full overflow-y-auto pb-16">
 
     <!-- ===================== HOME ===================== -->
     <section id="home-screen" class="screen active">
@@ -317,7 +331,7 @@
         <div class="p-3 rounded-lg bg-green-50 border border-green-200 text-left">
           <p id="push-info" class="text-xs text-gray-700"></p>
           <button id="push-btn" onclick="enablePush()" class="hidden mt-2 w-full py-2 rounded-md text-sm font-medium text-white bg-green-600 hover:bg-green-700">🔔 Attiva notifiche</button>
-          <button id="push-test-btn" onclick="testPushProfilo()" class="hidden mt-2 w-full py-2 rounded-md text-sm font-medium text-green-800 bg-white border border-green-300 hover:bg-green-100">Mandami una notifica di prova</button>
+          <button id="push-test-profile-btn" onclick="testPushProfilo()" class="hidden mt-2 w-full py-2 rounded-md text-sm font-medium text-green-800 bg-white border border-green-300 hover:bg-green-100">Mandami una notifica di prova</button>
           <ul id="push-test-out" class="hidden mt-2 space-y-1 text-xs"></ul>
         </div>
       </div>
@@ -468,7 +482,7 @@
         <div>
           <h3 class="text-sm font-semibold text-gray-700 mb-1">Verifica notifiche</h3>
           <p class="text-xs text-gray-500 mb-2">Controlla il server e invia una notifica di prova ai tuoi dispositivi.</p>
-          <button id="push-test-btn" onclick="testPush()" class="px-3 py-2 text-xs font-medium rounded bg-blue-600 text-white hover:bg-blue-700">🔔 Verifica e invia prova</button>
+          <button id="push-test-admin-btn" onclick="testPush()" class="px-3 py-2 text-xs font-medium rounded bg-blue-600 text-white hover:bg-blue-700">🔔 Verifica e invia prova</button>
           <div id="push-test-result" class="text-xs mt-2 space-y-1"></div>
         </div>
 
@@ -511,7 +525,7 @@
   </main>
 
   <!-- ===================== CHAT ===================== -->
-  <div id="chat-screen">
+  <div id="chat-screen" inert aria-hidden="true">
     <div class="chat-wrap">
       <header class="chat-head">
         <button type="button" class="chat-back" onclick="navigateFromChat('chat-list-screen', document.getElementById('nav-chat'))" aria-label="Indietro">
@@ -536,7 +550,7 @@
   </div>
 
   <!-- ===================== TAB BAR ===================== -->
-  <nav id="tab-bar" class="bg-white flex justify-around shadow-lg">
+  <nav id="tab-bar" inert aria-hidden="true" class="bg-white flex justify-around shadow-lg">
     <button class="tab-item active" id="nav-home" onclick="navigate('home-screen', this)">
       <div class="flex flex-col items-center p-2">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -563,20 +577,105 @@
     </button>
   </nav>
 
-  <!-- ===================== LOGIN ===================== -->
+</div>
+
+  <!-- ===================== LANDING PUBBLICA / LOGIN ===================== -->
   <div id="login-screen">
-    <div class="bg-white p-8 rounded-xl shadow-2xl text-center max-w-xs w-full">
-      <img src="icons/icon-192.png" alt="Logo Rikeka" width="88" height="88" class="mx-auto mb-3">
-      <h2 class="text-3xl font-bold text-green-600 mb-2">Rikeka</h2>
-      <p class="text-gray-600 mb-8">Scambio Etico e Comunitario</p>
-      <button onclick="handleAuth()" class="w-full py-3 px-4 rounded-md shadow-lg text-sm font-medium text-white bg-blue-600 hover:bg-blue-700">Accedi con Google</button>
-      <p class="text-xs text-gray-500 mt-6">
-        <a href="privacy.html" target="_blank" class="underline">Informativa Privacy</a> ·
-        <a href="termini.html" target="_blank" class="underline">Termini d'uso</a>
-      </p>
+    <div class="landing">
+      <header class="landing-topbar">
+        <p class="landing-brand"><img src="icons/icon-192.png" alt="" width="44" height="44">Rikeka</p>
+        <nav class="landing-nav" aria-label="Informazioni su Rikeka">
+          <a href="#come-funziona">Come funziona</a>
+          <a href="mailto:rikekainfo@gmail.com">Contatti</a>
+        </nav>
+      </header>
+
+      <section class="landing-hero" aria-labelledby="landing-title">
+        <div class="landing-hero-copy">
+          <p class="landing-eyebrow">Scambio etico e comunitario</p>
+          <h1 id="landing-title">Dai ciò che non usi. Ricevi ciò che ti serve. Senza denaro.</h1>
+          <p class="landing-subtitle">Su Rikeka regali oggetti o un po' del tuo tempo, guadagni <strong>Karma Points (KP)</strong> e li usi per ricevere beni e aiuto da altre persone della comunità.</p>
+          <ul class="landing-badges" aria-label="Caratteristiche del servizio">
+            <li>Gratuito</li>
+            <li>Solo maggiorenni</li>
+            <li>Niente denaro</li>
+            <li>Niente baratto diretto</li>
+          </ul>
+          <div class="landing-cta-box">
+            <button type="button" id="login-btn" onclick="handleAuth()" class="landing-cta js-login-btn">Accedi con Google</button>
+            <div id="login-error" class="landing-login-error hidden" role="alert" aria-live="assertive">
+              <p id="login-error-text"></p>
+              <button type="button" id="login-redirect-btn" onclick="handleAuthRedirect()" class="landing-login-retry hidden">Prova l’accesso senza finestra</button>
+            </div>
+            <p class="landing-google-note">Google serve solo a riconoscerti e a proteggere annunci, chat e scambi: non pubblichiamo nulla a tuo nome.</p>
+            <p class="landing-bonus">🎁 Chi si iscrive riceve <strong>50 KP subito</strong> e altri <strong>50 KP al primo scambio concluso</strong>.</p>
+          </div>
+        </div>
+
+        <div class="landing-examples" aria-label="Esempi di ciò che puoi offrire o ricevere">
+          <article class="landing-example">
+            <p class="landing-example-icon" aria-hidden="true">🚲</p>
+            <h2>Beni materiali</h2>
+            <p>Bici, passeggini, libri, mobili, elettrodomestici e oggetti che a casa tua non servono più.</p>
+          </article>
+          <article class="landing-example">
+            <p class="landing-example-icon" aria-hidden="true">🤝</p>
+            <h2>Servizi e aiuto</h2>
+            <p>Ripetizioni, piccoli lavori, commissioni, compagnia o competenze che puoi condividere.</p>
+          </article>
+          <article class="landing-example landing-example-kp">
+            <p class="landing-example-icon" aria-hidden="true">🌱</p>
+            <h2>Karma Points</h2>
+            <p>I KP non si comprano e non si convertono in soldi: circolano solo dentro Rikeka, da chi riceve a chi ha dato.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="come-funziona" class="landing-steps" aria-labelledby="come-funziona-title">
+        <h2 id="come-funziona-title">Come funziona</h2>
+        <ol>
+          <li>
+            <span class="landing-step-number" aria-hidden="true">1</span>
+            <div>
+              <h3>Pubblica un bene o un aiuto</h3>
+              <p>Descrivi ciò che offri: il valore in KP viene calcolato in modo trasparente, senza trattative sul prezzo.</p>
+            </div>
+          </li>
+          <li>
+            <span class="landing-step-number" aria-hidden="true">2</span>
+            <div>
+              <h3>Accordati in chat e incontratevi</h3>
+              <p>Scegli tu a chi dare ciò che hai pubblicato. Per sicurezza, incontratevi in un luogo pubblico.</p>
+            </div>
+          </li>
+          <li>
+            <span class="landing-step-number" aria-hidden="true">3</span>
+            <div>
+              <h3>Confermate lo scambio, i KP passano</h3>
+              <p>Chi riceve conferma dall'app e solo in quel momento i KP arrivano a chi ha dato, pronti da usare per ricevere altro.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="landing-trust" aria-labelledby="landing-trust-title">
+        <div>
+          <h2 id="landing-trust-title">Pensata per non sprecare, e per fidarsi</h2>
+          <p>Niente compravendita e niente scambi fuori piattaforma: annunci, chat, conferme e giudizi restano dentro Rikeka. La zona mostrata è approssimativa e non viene mostrata la posizione esatta.</p>
+        </div>
+        <button type="button" onclick="handleAuth()" class="landing-cta landing-cta-secondary js-login-btn">Inizia con Google</button>
+      </section>
+
+      <footer class="landing-footer">
+        <p>Rikeka — meno sprechi, più vicinato.</p>
+        <nav aria-label="Collegamenti legali e contatti">
+          <a href="privacy.html">Informativa Privacy</a>
+          <a href="termini.html">Termini d'uso</a>
+          <a href="mailto:rikekainfo@gmail.com">rikekainfo@gmail.com</a>
+        </nav>
+      </footer>
     </div>
   </div>
-</div>
 
 <!-- MODAL: SCELTA ACQUIRENTE -->
 <div id="buyer-modal" class="modal-overlay">

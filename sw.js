@@ -6,9 +6,9 @@
 // Quando cambi i file dell'app non serve toccare nulla; aumenta VERSIONE
 // solo se aggiungi o rinomini file nell'elenco qui sotto.
 // =====================================================================
-const VERSIONE = 'rikeka-v33f';
+const VERSIONE = 'rikeka-v36';
 const FILE_BASE = [
-  './', './index.html', './privacy.html', './termini.html', './manifest.webmanifest',
+  './', './index.html', './privacy.html', './termini.html', './404.html', './manifest.webmanifest',
   './css/style.css',
   './js/app.js', './js/admin.js', './js/catalog.js', './js/config.js', './js/firebase.js',
   './js/logger.js', './js/state.js', './js/utils.js', './js/legal-page.js', './js/push.js', './js/geo.js', './js/install.js', './js/filtro.js',
