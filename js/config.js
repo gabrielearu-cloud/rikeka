@@ -31,9 +31,9 @@ export const RECAPTCHA_SITE_KEY = '';
 // "versioneTermini": a tutti gli utenti verra' richiesto di accettarli di nuovo.
 // =====================================================================
 export const LEGAL = {
-  titolare: 'rikeka',
+  titolare: 'Gabriele Aru',
   email: 'rikekainfo@gmail.com',
-  comune: 'italy',
+  comune: 'Monza',
   luogoDati: 'nam5 (Stati Uniti)',
   versioneTermini: '2026-11-01-contestazioni',
   etaMinima: 18
